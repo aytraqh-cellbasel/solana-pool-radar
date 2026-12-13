@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana New-Pool Radar</title><style>
+:root{--bg:#0a0e13;--panel:#111823;--panel2:#0e141d;--line:#1d2836;--ink:#e7eef7;--dim:#8ba0b8;
+--deep:#3ddc97;--trade:#7cc4ff;--thin:#ffc857;--dead:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:34px 20px 70px}
+h1{font-size:27px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:13px;margin:38px 0 12px;color:var(--dim);font-weight:700;
+letter-spacing:.08em;text-transform:uppercase}
+.sub{color:var(--dim);margin:0 0 26px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.card .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.card .v{font-size:25px;font-weight:650;margin-top:7px;font-variant-numeric:tabular-nums}
+.card .s{color:var(--dim);font-size:12px;margin-top:2px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);
+font-variant-numeric:tabular-nums;font-size:14px}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;
+background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650}
+.Deep{background:rgba(61,220,151,.15);color:var(--deep)}
+.Tradeable{background:rgba(124,196,255,.15);color:var(--trade)}
+.Thin{background:rgba(255,200,87,.15);color:var(--thin)}
+.Untradeable,.Dead{background:rgba(255,107,107,.15);color:var(--dead)}
+.bar{height:6px;border-radius:3px;background:linear-gradient(90deg,#3ddc97,#7cc4ff);
+display:inline-block;vertical-align:middle;margin-right:7px}
+.note{color:var(--dim);font-size:13px;margin:10px 0 0;max-width:80ch}
+.flag{color:var(--thin);font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--dim)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<h1>Solana new-pool radar</h1>
+<p class="sub">Every pool on this page launched within hours. The question is not whether the chart is
+green, it is whether the pool can absorb a normal trade. Price impact below is the estimated cost of a
+$1,000 buy, from each pool's live onchain liquidity. Data: CoinGecko onchain endpoints and
+/coins/markets, generated 2026-12-13 03:28 UTC.</p>
+<div class="cards"><div class="card"><div class="k">Pools scanned</div><div class="v">77</div><div class="s">launched in the last few hours</div></div><div class="card"><div class="k">$1k buy under 5%</div><div class="v">0</div><div class="s">0% of the sample</div></div><div class="card"><div class="k">Median liquidity</div><div class="v">$1k</div><div class="s">trending today: $136k</div></div><div class="card"><div class="k">$1k costs 5%+</div><div class="v">77</div><div class="s">100% of the sample</div></div><div class="card"><div class="k">SOL</div><div class="v">$58</div><div class="s">+0.4% 24h</div></div></div>
+
+<h2>Solana majors, from the CoinGecko API</h2><table><thead><tr><th>Token</th><th>Price</th><th>24h</th><th>Market cap</th><th>24h volume</th></tr></thead><tbody><tr><td>SOL<div class="mono">Solana</div></td><td>$58</td><td>+0.4%</td><td>$34.27B</td><td>$1.73B</td></tr><tr><td>WBTC<div class="mono">Wrapped Bitcoin</div></td><td>$48k</td><td>+1.2%</td><td>$5.64B</td><td>$79.9M</td></tr><tr><td>LINK<div class="mono">Chainlink</div></td><td>$7</td><td>-0.1%</td><td>$5.52B</td><td>$125.1M</td></tr><tr><td>CBBTC<div class="mono">Coinbase Wrapped BTC</div></td><td>$48k</td><td>+1.3%</td><td>$5.12B</td><td>$206.7M</td></tr><tr><td>PAXG<div class="mono">PAX Gold</div></td><td>$4k</td><td>+0.1%</td><td>$1.62B</td><td>$24.1M</td></tr><tr><td>AAVE<div class="mono">Aave</div></td><td>$89</td><td>+2.1%</td><td>$1.38B</td><td>$121.6M</td></tr><tr><td>ENA<div class="mono">Ethena</div></td><td>$0.0979</td><td>-0.5%</td><td>$1.33B</td><td>$212.6M</td></tr></tbody></table><p class="note">Top Solana-ecosystem tokens by market cap, excluding stablecoins, from api.coingecko.com /coins/markets. The pool tables above come from the onchain endpoints, so the dashboard runs on CoinGecko data end to end.</p>
+
+<h2>New pools vs pools trending today</h2>
+<table><thead><tr><th>Cohort</th><th>Pools</th><th>Median liquidity</th><th>Median $1k impact</th><th>$1k under 5%</th><th>Median age</th></tr></thead>
+<tbody><tr><td>Launched in the last few hours</td><td>77</td><td>$1k</td><td>100%</td><td>0%</td><td>3m</td></tr><tr><td>Trending on Solana today</td><td>20</td><td>$136k</td><td>1.5%</td><td>75.0%</td><td>31d</td></tr></tbody></table>
+<p class="note">The gap is the story: a pool needs liquidity before anyone can trade it, and almost
+none of it exists in the first hours after launch.</p>
+
+<h2>How much of a market is there</h2>
+<table><thead><tr><th>Band</th><th>Pools</th><th>Share</th><th></th></tr></thead>
+<tbody><tr><td><span class="pill Deep">Deep (1% impact or less)</span></td><td>0</td><td>0%</td><td><span class="bar" style="width:1px"></span></td></tr><tr><td><span class="pill Tradeable">Tradeable (up to 5%)</span></td><td>0</td><td>0%</td><td><span class="bar" style="width:1px"></span></td></tr><tr><td><span class="pill Thin">Thin (5-20%)</span></td><td>4</td><td>5.2%</td><td><span class="bar" style="width:11px"></span></td></tr><tr><td><span class="pill Untradeable">Untradeable (over 20%)</span></td><td>73</td><td>94.8%</td><td><span class="bar" style="width:208px"></span></td></tr></tbody></table>
+<p class="note">Impact is estimated with the constant-product rule, impact = 2 x trade / liquidity.
+A pool in the Thin band costs 5-20% to enter with $1,000, more than most trades can earn back.</p>
+
+<h2>Liquidity distribution, new pools</h2>
+<table><thead><tr><th>Liquidity</th><th>Pools</th><th>Share</th><th></th></tr></thead>
+<tbody><tr><td>under $1k</td><td>29</td><td>37.7%</td><td><span class="bar" style="width:75px"></span></td></tr><tr><td>$1k-5k</td><td>38</td><td>49.4%</td><td><span class="bar" style="width:98px"></span></td></tr><tr><td>$5k-20k</td><td>9</td><td>11.7%</td><td><span class="bar" style="width:23px"></span></td></tr><tr><td>$20k-100k</td><td>1</td><td>1.3%</td><td><span class="bar" style="width:2px"></span></td></tr><tr><td>$100k-1M</td><td>0</td><td>0%</td><td><span class="bar" style="width:1px"></span></td></tr><tr><td>over $1M</td><td>0</td><td>0%</td><td><span class="bar" style="width:1px"></span></td></tr></tbody></table>
+<p class="note">For contrast, the 20 pools trending on Solana today sit at under $1k: 0, $1k-5k: 0, $5k-20k: 2, $20k-100k: 6, $100k-1M: 12, over $1M: 0.</p>
+
+<h2>Repeat scans: what happened to the first batch</h2>
+<table><thead><tr><th>Pool</th><th>Liquidity at first scan</th><th>Latest scan</th><th>Status</th></tr></thead>
+<tbody><tr><td class="mono">9zKSKUBf...</td><td>$321</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">HKAffeft...</td><td>$1k</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">B2jaWpu3...</td><td>$1</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">57onJHET...</td><td>$1k</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">DGhz2vxt...</td><td>$757</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">ZDJhCmHV...</td><td>$3k</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">AqUCVnv9...</td><td>$378</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">3xkLiLqY...</td><td>$2k</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">4YSAAYK5...</td><td>$1k</td><td>dropped out of the new list</td><td>gone</td></tr><tr><td class="mono">AzEGHZo5...</td><td>$1k</td><td>dropped out of the new list</td><td>gone</td></tr></tbody></table>
+<p class="note">The newest-pools list turns over in minutes, so pools drop out of it quickly; that is
+why this table mostly reads "dropped out". 0 of the 53 pools from the first scan still held at least
+$5,000 of liquidity in the latest scan. Run --watch over hours to watch the cohort fade.</p>
+
+<h2>By DEX</h2>
+<table><thead><tr><th>DEX</th><th>New pools</th><th>Median liquidity</th><th>Median impact</th><th>$1k under 5%</th></tr></thead>
+<tbody><tr><td>pumpswap</td><td>4</td><td>$10k</td><td>19.4%</td><td>0%</td></tr><tr><td>pump-fun</td><td>70</td><td>$1k</td><td>100%</td><td>0%</td></tr></tbody></table>
+
+<h2>Deepest of the new pools</h2>
+<table><thead><tr><th>Pool</th><th>DEX</th><th>Age</th><th>Liquidity</th><th>24h volume</th><th>Trades</th><th>$1k impact</th><th>Band</th><th>Flags</th></tr></thead>
+<tbody><tr><td>AMM / SOL<div class="mono">2itpxijb...</div></td><td>meteora-dbc</td><td>1m</td><td>$22k</td><td>$645</td><td>4</td><td>9.1%</td><td><span class="pill Thin">Thin</span></td><td class="flag">&mdash;</td></tr><tr><td>Greencat / SOL<div class="mono">AAtaWuDk...</div></td><td>pumpswap</td><td>4m</td><td>$15k</td><td>$10k</td><td>461</td><td>13.2%</td><td><span class="pill Thin">Thin</span></td><td class="flag">&mdash;</td></tr><tr><td>BEAT / SOL<div class="mono">7nsxxdeM...</div></td><td>pumpswap</td><td>4m</td><td>$11k</td><td>$34k</td><td>1295</td><td>17.5%</td><td><span class="pill Thin">Thin</span></td><td class="flag">&mdash;</td></tr><tr><td>OTTER / SOL<div class="mono">yLPDJV1j...</div></td><td>pump-fun</td><td>4m</td><td>$10k</td><td>$662</td><td>57</td><td>19.1%</td><td><span class="pill Thin">Thin</span></td><td class="flag">&mdash;</td></tr><tr><td>TYPEPICNIC / SOL<div class="mono">CWeuKvrv...</div></td><td>pumpswap</td><td>2m</td><td>$9k</td><td>$2k</td><td>800</td><td>21.3%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">&mdash;</td></tr><tr><td>FLOOR / SOL<div class="mono">CZ3gCi6J...</div></td><td>pump-fun</td><td>3m</td><td>$8k</td><td>$3k</td><td>225</td><td>25.2%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">&mdash;</td></tr><tr><td>entropy / SOL<div class="mono">EJavophB...</div></td><td>pumpswap</td><td>2m</td><td>$8k</td><td>$15k</td><td>523</td><td>26.2%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">&mdash;</td></tr><tr><td>HANS / SOL<div class="mono">HDQd6Vih...</div></td><td>pump-fun</td><td>2m</td><td>$7k</td><td>$1k</td><td>112</td><td>29.3%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">&mdash;</td></tr><tr><td>runner / PUMP<div class="mono">5QGjf2VR...</div></td><td>pump-fun</td><td>2m</td><td>$5k</td><td>$8k</td><td>195</td><td>36.9%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">&mdash;</td></tr><tr><td>FIL / USDT<div class="mono">GCc96PCN...</div></td><td>orca</td><td>2m</td><td>$5k</td><td>$17</td><td>2</td><td>39.5%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">no 24h volume</td></tr><tr><td>WSOP / SOL<div class="mono">4PFq7WH3...</div></td><td>pump-fun</td><td>2m</td><td>$3k</td><td>$5k</td><td>355</td><td>67.0%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">under $5k liquidity</td></tr><tr><td>naka / SOL<div class="mono">DqfKMtyR...</div></td><td>pump-fun</td><td>3m</td><td>$3k</td><td>$10k</td><td>312</td><td>68.5%</td><td><span class="pill Untradeable">Untradeable</span></td><td class="flag">under $5k liquidity</td></tr></tbody></table>
+<p class="note">Sorted by price impact, so the top of this table is the least bad of a bad cohort.
+A screen for where liquidity actually is, not investment advice.</p>
+</div></body></html>

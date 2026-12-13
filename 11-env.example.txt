@@ -1,0 +1,5 @@
+# CoinGecko API key, optional.
+# The tool runs with no key on the public GeckoTerminal and CoinGecko demo endpoints.
+# A Demo or Pro key raises the rate limit; see "How CoinGecko API is used" in the README.
+COINGECKO_API_KEY=
+COINGECKO_API_TIER=demo
